@@ -1,0 +1,9 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.eml
+!examples/*.eml
+*.json.report
+.env*
+.DS_Store

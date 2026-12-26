@@ -1,0 +1,23 @@
+From: Northstar Hiring <careers@northstar.example>
+Reply-To: coordinator@talent-desk.example
+To: Applicant <reader@example.org>
+Subject: Interview invitation: Software Engineering Intern
+Date: Mon, 12 Jan 2026 12:00:00 +0000
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=northstar.example;
+ dkim=none; dmarc=none
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="sample-parts"
+
+--sample-parts
+Content-Type: text/html; charset=utf-8
+
+<p>This is a fictional message for offline training.</p>
+<p>Interview calendar: <a href="https://meetings-portal.example/slots">https://northstar.example/calendar</a></p>
+<p><a href="https://northstar.example/team">About the team</a></p>
+--sample-parts
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="Interview.pdf.exe"
+Content-Transfer-Encoding: base64
+
+U2FtcGxlIHRleHQgb25seS4=
+--sample-parts--
