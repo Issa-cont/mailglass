@@ -1,0 +1,221 @@
+import type { Rule } from "./model.ts";
+
+export type Lang = "en" | "ru";
+type Explanation = Record<Rule, [string, string]>;
+const enRules: Explanation = {
+  misleadingLink: [
+    "Misleading link text",
+    "The address in the link text and the actual destination belong to different domains.",
+  ],
+  embeddedLogin: [
+    "Login details in a link",
+    "Text before the @ sign can make a link look like it goes somewhere else. Check the actual host below.",
+  ],
+  doubleExtension: [
+    "Disguised executable",
+    "The first extension looks like a document. The final extension can run code.",
+  ],
+  executable: [
+    "Executable attachment",
+    "This file type can run code. Confirm the file with the sender before opening it.",
+  ],
+  directionMark: [
+    "Hidden direction controls",
+    "The filename contains characters that can reverse the order of letters. Hidden characters are shown as �.",
+  ],
+  replyMismatch: [
+    "Different reply domain",
+    "Replies go to a different domain. This can be normal for a mailing service.",
+  ],
+  senderUnclear: [
+    "Unclear sender",
+    "The From field is missing, repeated or hard to parse. Check the original message headers.",
+  ],
+  ipLink: [
+    "Direct IP link",
+    "This link uses an IP address, which makes it harder to identify the site.",
+  ],
+  internationalDomain: [
+    "Internationalized domain",
+    "Look for letters that resemble another alphabet. Many legitimate sites use these domains.",
+  ],
+  activeDocument: [
+    "Potentially active file",
+    "This format can contain macros or scripts. File contents were not scanned.",
+  ],
+  reportedFailure: [
+    "Reported authentication failure",
+    "A header claims this check failed. Confirm it using results from a trusted mail server.",
+  ],
+};
+const ruRules: Explanation = {
+  misleadingLink: [
+    "Ссылка ведёт на другой домен",
+    "Домен в тексте ссылки отличается от того, который откроется при переходе.",
+  ],
+  embeddedLogin: [
+    "Данные для входа в ссылке",
+    "Текст перед знаком @ может выглядеть как адрес сайта. Ниже указан настоящий адрес назначения.",
+  ],
+  doubleExtension: [
+    "Двойное расширение файла",
+    "Первое расширение похоже на документ. Последнее позволяет запустить код.",
+  ],
+  executable: [
+    "Исполняемое вложение",
+    "Такой файл может запустить код. Уточните у отправителя, что он вам прислал.",
+  ],
+  directionMark: [
+    "Скрытые символы в имени файла",
+    "Эти символы могут изменить порядок букв на экране. Вместо них показан знак �.",
+  ],
+  replyMismatch: [
+    "Другой домен для ответа",
+    "Ответ уйдёт на другой домен. Для почтовых рассылок это бывает нормально.",
+  ],
+  senderUnclear: [
+    "Неясно, кто отправил письмо",
+    "Поле From отсутствует, повторяется или не читается. Проверьте исходные заголовки.",
+  ],
+  ipLink: ["В ссылке указан IP-адрес", "По IP-адресу сложнее понять, какой сайт откроется."],
+  internationalDomain: [
+    "Международное доменное имя",
+    "Проверьте, нет ли похожих букв из других алфавитов. Такие домены используют и обычные сайты.",
+  ],
+  activeDocument: [
+    "Файл может содержать код",
+    "Формат поддерживает макросы или скрипты. Содержимое файла не проверялось.",
+  ],
+  reportedFailure: [
+    "Сервер сообщил об ошибке проверки",
+    "Так указано в заголовке письма. Уточните результат на почтовом сервере, которому доверяете.",
+  ],
+};
+export const copy = {
+  en: {
+    local: "Runs offline",
+    help: "How it works",
+    title: "Email inspector",
+    lead: "Check a message for signs of phishing without uploading it.",
+    drop: "Drop an .eml file here",
+    limit: "One message, up to 5 MiB",
+    open: "Choose file",
+    paste: "Paste source",
+    examples: "Try a sample",
+    interview: "Interview invitation",
+    library: "Library reminder",
+    sample: "Sample",
+    high: "High risk",
+    review: "Needs review",
+    quiet: "No flags",
+    save: "Export JSON",
+    clear: "Clear report",
+    from: "From",
+    reply: "Reply-To",
+    untitled: "(No subject)",
+    findings: "Findings",
+    links: "Links",
+    files: "Attachments",
+    auth: "Authentication",
+    rules: enRules,
+    noFindings: "No rules matched",
+    caution:
+      "An email can still be harmful. If in doubt, contact the sender through a channel you already trust.",
+    noLinks: "No web links found",
+    linkHint: "Only web hosts are shown. Paths, queries and login details are omitted.",
+    displayed: "Link text",
+    noFiles: "No attachments found",
+    fileHint: "Checks cover filenames and extensions only. Attachments are never opened.",
+    unnamed: "Unnamed file",
+    noAuth: "No Authentication-Results header",
+    authHint:
+      "These results come from the message headers and can be forged. Mailglass does not verify SPF, DKIM or DMARC.",
+    empty: "Ready to inspect",
+    pick: "Choose an email or a sample to see the report here.",
+    working: "Inspecting message…",
+    privacy: "Your email stays in this tab.",
+    exportHint: "JSON includes only the outcome, rule IDs, severities and counts.",
+    raw: "Paste raw email",
+    rawHint:
+      "Use the original message source, including headers. A forwarded copy may change the results.",
+    start: "Inspect email",
+    cancel: "Cancel",
+    close: "Close",
+    error: "Couldn’t inspect this email",
+    size: "Choose a message no larger than 5 MiB.",
+    invalid: "Use a complete email with headers such as From or Subject.",
+    complex: "This message exceeds the parser limits. Try a smaller or simpler email.",
+    timeout: "Analysis stopped after 8 seconds. Try a simpler email.",
+    unsupported: "This browser could not start the local parser. Try a recent desktop browser.",
+    safety:
+      "Mailglass compares sender and reply domains, checks web links and looks for risky file extensions. A single high-risk finding sets the overall result to high risk.",
+    limits:
+      "Email HTML is parsed as data. No images load, links are never followed and files are never executed. There is no reputation lookup or malware scan.",
+    how: "Use your mail app’s “Download original” or “Save as .eml” option. You can also paste the full source. Clear the report when you finish.",
+    single: "Please drop one file at a time.",
+    unknown: "Not provided",
+  },
+  ru: {
+    local: "Работает офлайн",
+    help: "Как это работает",
+    title: "Проверка письма",
+    lead: "Найдите признаки фишинга, не отправляя письмо на сервер.",
+    drop: "Перетащите файл .eml",
+    limit: "Одно письмо до 5 МиБ",
+    open: "Выбрать файл",
+    paste: "Вставить текст",
+    examples: "Попробуйте на примере",
+    interview: "Приглашение на интервью",
+    library: "Письмо из библиотеки",
+    sample: "Пример",
+    high: "Высокий риск",
+    review: "Стоит проверить",
+    quiet: "Нет сигналов",
+    save: "Скачать JSON",
+    clear: "Очистить отчёт",
+    from: "От кого",
+    reply: "Куда ответить",
+    untitled: "(Без темы)",
+    findings: "Риски",
+    links: "Ссылки",
+    files: "Вложения",
+    auth: "Заголовки",
+    rules: ruRules,
+    noFindings: "Правила не сработали",
+    caution:
+      "Даже такое письмо может быть опасным. Если есть сомнения, свяжитесь с отправителем по знакомому каналу.",
+    noLinks: "Веб-ссылок нет",
+    linkHint: "Показаны только адреса сайтов. Пути, параметры и данные для входа скрыты.",
+    displayed: "Текст ссылки",
+    noFiles: "Вложений нет",
+    fileHint: "Проверяются только имена и расширения файлов. Программа не открывает вложения.",
+    unnamed: "Файл без имени",
+    noAuth: "Нет заголовка Authentication-Results",
+    authHint:
+      "Эти данные взяты из заголовков письма. Их можно подделать. Mailglass не проверяет SPF, DKIM и DMARC самостоятельно.",
+    empty: "Можно начинать",
+    pick: "Выберите письмо или пример, чтобы увидеть отчёт.",
+    working: "Идёт проверка…",
+    privacy: "Письмо остаётся в этой вкладке.",
+    exportHint: "В JSON попадут только итог, коды правил, уровни риска и счётчики.",
+    raw: "Вставьте исходный текст",
+    rawHint: "Скопируйте письмо вместе с заголовками. При пересылке они могут измениться.",
+    start: "Проверить",
+    cancel: "Отмена",
+    close: "Закрыть",
+    error: "Не удалось проверить письмо",
+    size: "Выберите письмо до 5 МиБ.",
+    invalid: "Нужен исходный текст письма с заголовками, например From или Subject.",
+    complex: "Письмо слишком сложное для разбора. Попробуйте файл поменьше.",
+    timeout: "Проверка остановлена через 8 секунд. Попробуйте более простое письмо.",
+    unsupported: "Не удалось запустить проверку. Попробуйте последнюю версию браузера на компьютере.",
+    safety:
+      "Mailglass сравнивает домены отправителя и адреса для ответа, проверяет ссылки и расширения файлов. Один признак высокого риска даёт такую оценку всему письму.",
+    limits:
+      "Программа разбирает HTML как текст, не загружает картинки, не переходит по ссылкам и не запускает файлы. Проверки на вирусы и сверки с базами репутации здесь нет.",
+    how: "В почтовом приложении выберите «Скачать оригинал» или «Сохранить как .eml». Также можно вставить исходный текст. После проверки очистите отчёт.",
+    single: "Перетащите только один файл.",
+    unknown: "Нет данных",
+  },
+};
+export type Labels = typeof copy.en;

@@ -47,5 +47,5 @@ export function summary(report: Report) {
   };
 }
 
-export type Failure = "size" | "invalid" | "complex" | "timeout" | "unsupported";
+export type Failure = "size" | "single" | "invalid" | "complex" | "timeout" | "unsupported";
 export type Result = { report: Report } | { error: Failure };

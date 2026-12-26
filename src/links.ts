@@ -61,7 +61,9 @@ export function extractLinks(html?: string, text?: string): Link[] {
   }
   if (text) {
     for (const match of text.matchAll(/https?:\/\/[^\s<>"']+/gi)) {
-      add(match[0].replace(/[.,;!?)]*$/, ""));
+      let end = match[0].length;
+      while (/[.,;!?)]/.test(match[0][end - 1]!)) end--;
+      add(match[0].slice(0, end));
     }
   }
   return links;

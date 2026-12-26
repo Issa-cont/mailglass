@@ -150,3 +150,19 @@ test("bounds file bytes, UTF-8 paste bytes and link count", async () => {
     error: "complex",
   });
 });
+
+test("a very long filename cannot push its final extension out of the report", async () => {
+  const r = await report(
+    sender +
+      'Content-Type: application/octet-stream\r\nContent-Disposition: attachment; filename="' +
+      "n".repeat(550) +
+      '.pdf.exe"\r\n\r\nExample',
+  );
+  assert.match(r.files[0]!.name, /….*\.pdf\.exe$/);
+  assert.equal(r.findings[0]?.rule, "doubleExtension");
+});
+
+test("rejects excessive reply lists instead of rendering an incomplete report", async () => {
+  const to = Array.from({ length: 101 }, (_, i) => "info" + i + "@example.org").join(", ");
+  assert.deepEqual(await analyze(sender + "Reply-To: " + to + "\r\n\r\nHello"), { error: "complex" });
+});

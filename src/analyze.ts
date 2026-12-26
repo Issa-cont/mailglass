@@ -7,7 +7,9 @@ const executable = /\.(exe|msi|com|scr|pif|bat|cmd|vbs|js|jse|ps1|hta|lnk|jar|sh
 const documentSuffix = /\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|txt|zip)$/i;
 
 function display(value: string) {
-  return value.replace(/[\p{Cc}\p{Cf}]/gu, "�").slice(0, 512);
+  const clean = value.replace(/[\p{Cc}\p{Cf}]/gu, "�");
+  // Preserve the extension even when the start of a long filename fills the row.
+  return clean.length > 512 ? clean.slice(0, 447) + "…" + clean.slice(-64) : clean;
 }
 
 function domain(address: string) {
@@ -66,6 +68,7 @@ export async function analyze(input: string | ArrayBuffer): Promise<Result> {
     const findings: Finding[] = [];
     const senders = mailboxes(headers, "from");
     const replies = mailboxes(headers, "reply-to");
+    if (senders.length + replies.length > 100) return { error: "complex" };
     const sender = domain(senders[0] ?? "");
     if (senders.length !== 1 || !sender || headers.filter((h) => h.key === "from").length !== 1) {
       findings.push({ rule: "senderUnclear", evidence: "From" });
@@ -89,10 +92,8 @@ export async function analyze(input: string | ArrayBuffer): Promise<Result> {
     const files = mail.attachments.map((part) => {
       const raw = part.filename ?? "";
       const name = display(raw);
-      const path = raw
-        .replace(/[\p{Cf}\p{Cc}]/gu, "")
-        .trimEnd()
-        .replace(/\.+$/, "");
+      let path = raw.replace(/[\p{Cf}\p{Cc}]/gu, "").trimEnd();
+      while (path.endsWith(".")) path = path.slice(0, -1);
       if (bidi.test(raw)) findings.push({ rule: "directionMark", evidence: name });
       if (executable.test(path)) {
         const disguised = documentSuffix.test(path.slice(0, path.lastIndexOf(".")));
