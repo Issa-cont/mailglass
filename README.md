@@ -6,7 +6,7 @@ Mailglass checks an email for signs of phishing in your browser. Drop in an `.em
 
 ## Try it
 
-Open the built `index.html` in a recent browser. The page includes the parser, two sample messages, icons and fonts. You can switch between English and Russian in the top bar.
+[Download Mailglass.html](https://github.com/Issa-cont/mailglass/releases/latest/download/Mailglass.html) and open it in a recent browser. The page includes the parser, two sample messages, icons and fonts. You can switch between English and Russian in the top bar.
 
 Start with **Interview invitation**. The calendar link says `northstar.example`, but its destination is `meetings-portal.example`. A reply would go to a third domain. The file named `Interview.pdf.exe` contains only a short line of sample text. Mailglass flags the name without trying to run the file.
 
@@ -27,7 +27,7 @@ If your browser blocks local files, serve just the build directory and open [loc
 python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
 ```
 
-The [Checks workflow](.github/workflows/checks.yml) also attaches the HTML as a downloadable artifact named `mailglass` after the tests pass.
+The [Checks workflow](.github/workflows/checks.yml) saves the tested HTML as an artifact named `mailglass`. Pushing a version tag such as `v1.0.0` publishes that same file to GitHub Releases.
 
 ## Reading the results
 

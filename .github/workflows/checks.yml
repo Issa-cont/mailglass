@@ -27,3 +27,24 @@ jobs:
           name: mailglass
           path: dist/index.html
           if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mailglass
+      - name: Publish the tested HTML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv index.html Mailglass.html
+          gh release create "$GITHUB_REF_NAME" Mailglass.html \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Mailglass $GITHUB_REF_NAME" \
+            --notes 'Download Mailglass.html and open it in a recent browser. Try the two fictional emails to compare the findings. The app works offline in English and Russian.'
