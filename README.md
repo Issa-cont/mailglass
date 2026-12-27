@@ -39,6 +39,13 @@ The [Checks workflow](.github/workflows/checks.yml) saves the tested HTML as an 
 
 The highest severity wins. A legitimate mailing list may use a separate reply domain. A tracking service may rewrite links. Confirm unexpected requests through a contact method you already trust.
 
+### Quick triage checklist
+
+1. Check the sender, reply-to address and link destinations for unexpected domains.
+2. Don't open suspicious attachments or follow links from the message; verify urgent requests through a separate, trusted channel.
+3. Record the relevant rule IDs and severity with the JSON export. Keep the original message in an approved location if it is needed for incident reporting.
+4. Treat a result of **No flags** as a lack of detected indicators, not proof that the message is safe.
+
 ## How it works
 
 - A temporary [Web Worker](src/worker.ts) parses the message with PostalMime. It stops after eight seconds. The input limit is 5 MiB.
