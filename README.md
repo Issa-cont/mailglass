@@ -12,6 +12,20 @@ Start with **Interview invitation**. The calendar link says `northstar.example`,
 
 Then switch to **Library reminder**. The reply address is on a subdomain of the library's domain. That alone doesn't trigger a warning.
 
+### Try a different reply address
+
+Paste this fictional email into Mailglass. Keep the blank line between the headers and the message body.
+
+```text
+From: Library <desk@library.example>
+Reply-To: renewals@other.example
+Subject: Book renewal
+
+Please reply to renew your book.
+```
+
+Expect **Needs review** with the rule `replyMismatch`. A reply would go to `other.example`. Change only the reply address to `renewals@library.example` and run the check again. The warning should disappear.
+
 ## Build from source
 
 Use Node.js 24 and npm. The build writes a single file to `dist/index.html`.
