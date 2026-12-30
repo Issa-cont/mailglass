@@ -60,6 +60,25 @@ The highest severity wins. A legitimate mailing list may use a separate reply do
 3. Record the relevant rule IDs and severity with the JSON export. Keep the original message in an approved location if it is needed for incident reporting.
 4. Treat a result of **No flags** as a lack of detected indicators, not proof that the message is safe.
 
+### Read the exported JSON
+
+After analyzing the fictional book renewal email above (with the mismatched reply address), use **Export JSON**. The summary should look like this:
+
+```json
+{
+  "format": "mailglass/v1",
+  "outcome": "review",
+  "links": 0,
+  "attachments": 0,
+  "authenticationHeaders": 0,
+  "findings": [
+    { "rule": "replyMismatch", "severity": "review", "count": 1 }
+  ]
+}
+```
+
+The outcome values `high`, `review` and `quiet` correspond to the three results in the table above. The `count` field is the number of findings for that particular rule. Use `format` to check compatibility before importing summaries into another tool. The export is useful for recording indicators without including the original email, but it is not a substitute for preserving evidence in an authorized incident-response system.
+
 ## How it works
 
 - A temporary [Web Worker](src/worker.ts) parses the message with PostalMime. It stops after eight seconds. The input limit is 5 MiB.
